@@ -1,5 +1,15 @@
-TargetFramework=$1
-ProjectName=$2
+#!/bin/bash
+set -e
+cd -- "$(dirname -- "$0")"
 
-"..\..\oqtane.framework-6.1.2-Source\oqtane.package\nuget.exe" pack %ProjectName%.nuspec -Properties targetframework=%TargetFramework%;projectname=%ProjectName%
-cp -f "*.nupkg" "..\..\oqtane.framework-6.1.2-Source\Oqtane.Server\Packages\"
+TargetFramework=${1:?Target framework is required.}
+ProjectName=${2:?Project name is required.}
+PackageVersion=${3:?Package version is required.}
+
+rm -f -- "$ProjectName".*.nupkg
+nuget pack "$ProjectName.nuspec" -Version "$PackageVersion" -Properties "targetframework=$TargetFramework;projectname=$ProjectName"
+if [ "${4:-false}" != "true" ]; then
+    echo "Release package created locally. Framework deployment is disabled."
+    exit 0
+fi
+cp -f "$ProjectName.$PackageVersion.nupkg" "../../oqtane.framework/Oqtane.Server/Packages/"

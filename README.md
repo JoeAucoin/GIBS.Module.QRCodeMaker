@@ -54,13 +54,17 @@ Click to generate and save your code instantly. Download the image and use it an
 
 ---
 
-## 🔄 .NET 10 Upgrade Notes
+## 🔄 .NET 11 Upgrade Notes
 
-This module has been upgraded to target **.NET 10**.
+This module targets **.NET 11** and Oqtane **11.0.0**.
 
-- Ensure your Oqtane host and module dependencies are compatible with .NET 10.
-- Install the .NET 10 SDK on development and build environments.
-- If upgrading from an earlier .NET version, clean and rebuild the solution after restoring packages.
+- Install the .NET 11 SDK on development and build environments.
+- Framework references use existing Debug assemblies under the sibling `oqtane.framework` directory; framework projects are excluded from solution builds.
+- Build with `dotnet build Package\GIBS.Module.QRCodeMaker.Package.csproj -c Release`. The package is created in `Package`, and old packages for this module are deleted before packaging.
+- Module deployment copies are enabled by default (`DeployToOqtane=true`): Debug builds copy module assemblies and assets to the host, and Release builds copy the package to the host's `Packages` directory. Framework source files are not edited.
+- Build the Package project in Debug before starting the site so Oqtane can discover the module. Use `-p:DeployToOqtane=false` for a local-only build without framework writes.
+- QRCoder 1.6.0 is retained for QR generation and included in the release package and both Debug deployment scripts.
+- Release packaging includes .NET 11 `PackageAssets.json` and static-web-asset targets, while preserving the existing `wwwroot\Modules` layout.
 
 ---
 

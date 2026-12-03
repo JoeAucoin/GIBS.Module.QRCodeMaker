@@ -9,9 +9,9 @@ namespace GIBS.Module.QRCodeMaker
         {
             Name = "QRCodeMaker",
             Description = "QR Code Maker Module for Oqtane",
-            Version = "1.0.1",
+            Version = "11.0.0",
             ServerManagerType = "GIBS.Module.QRCodeMaker.Manager.QRCodeMakerManager, GIBS.Module.QRCodeMaker.Server.Oqtane",
-            ReleaseVersions = "1.0.0,1.0.1",
+            ReleaseVersions = "1.0.0,1.0.1,11.0.0",
             Dependencies = "GIBS.Module.QRCodeMaker.Shared.Oqtane,QRCoder",
             PackageName = "GIBS.Module.QRCodeMaker" 
         };
